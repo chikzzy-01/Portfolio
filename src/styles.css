@@ -1,13 +1,16 @@
 :root {
   color-scheme: light;
+  --edge: clamp(110px, 24vh, 220px);
+  --gutter: max(clamp(20px, 5vw, 80px), (100vw - 1280px) / 2);
+}
+/* Repeated on .contact so its colours follow its own dark scheme after the build */
+:root, .contact {
   --bg: light-dark(#f4f5f7, #141518);
   --raised: light-dark(#e8eaee, #1d1f24);
   --ink: light-dark(#15171a, #eef0f3);
   --quiet: light-dark(#565c66, #a3a9b4);
   --line: light-dark(#d0d4db, #33363d);
   --accent: light-dark(#2350d6, #8fb4ff);
-  --edge: clamp(110px, 24vh, 220px);
-  --gutter: max(clamp(20px, 5vw, 80px), (100vw - 1280px) / 2);
 }
 :root[data-theme='dark'] { color-scheme: dark; }
 

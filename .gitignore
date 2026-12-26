@@ -4,3 +4,6 @@ dist
 .claude
 # Original photo, not used by the site
 My image.jpeg
+
+.vercel
+.env*
