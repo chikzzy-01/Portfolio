@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import Heading from './Heading.jsx'
 import Logo from './Logo.jsx'
 import TileEdge from './TileEdge.jsx'
@@ -35,7 +35,8 @@ export default function Contact() {
                 <span className="badge"><Logo name={name} /></span>
                 <span>
                   <strong>{name}</strong>
-                  <small>{label}</small>
+                  {/* A long email may only break before the @. */}
+                  <small>{label.split(/(?=@)/).map((part, i) => <Fragment key={part}>{i > 0 && <wbr />}{part}</Fragment>)}</small>
                 </span>
                 <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
               </a>

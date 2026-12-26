@@ -15,7 +15,7 @@
 :root[data-theme='dark'] { color-scheme: dark; }
 
 * { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 body {
   background: var(--bg);
@@ -32,7 +32,7 @@ button { cursor: pointer; }
 
 h1, h2, h3 { font-weight: 700; letter-spacing: -0.045em; line-height: 0.95; }
 h2 { font-size: clamp(2.9rem, 7vw, 6rem); }
-h2 span { display: inline-block; margin-right: 0.2em; padding-bottom: 0.12em; margin-bottom: -0.12em; overflow: clip; }
+h2 span { display: inline-block; margin-right: 0.2em; padding-bottom: 0.2em; margin-bottom: -0.2em; overflow: clip; }
 h2 i { display: inline-block; font-style: normal; }
 h4 { font-size: 1rem; font-weight: 650; }
 .quiet { color: var(--quiet); font-size: 0.94rem; }
@@ -42,8 +42,11 @@ header {
   position: fixed;
   z-index: 10;
   top: max(12px, env(safe-area-inset-top));
-  left: 50%;
-  translate: -50%;
+  left: 0;
+  right: 0;
+  width: max-content;
+  max-width: calc(100% - 8px);
+  margin-inline: auto;
   display: flex;
   align-items: center;
   padding: 4px;
@@ -53,11 +56,12 @@ header {
   font-size: 15px;
   font-weight: 550;
 }
-nav { display: flex; }
-nav a { display: grid; place-items: center; min-height: 44px; padding-inline: clamp(10px, 1.5vw, 20px); border-radius: 999px; text-decoration: none; transition: background 0.2s; }
-nav a:hover, .theme:hover { background: var(--raised); }
+/* With very large text the links scroll sideways inside the menu. */
+nav { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; border-radius: 999px; }
+nav::-webkit-scrollbar { display: none; }
+nav a { flex: none; display: grid; place-items: center; min-height: 44px; padding-inline: clamp(10px, 1.5vw, 20px); border-radius: 999px; text-decoration: none; transition: background 0.2s; }
 nav a[aria-current] { background: var(--ink); color: var(--bg); }
-.theme { display: grid; place-items: center; width: 44px; height: 44px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; background: none; }
+.theme { flex: none; display: grid; place-items: center; width: 44px; height: 44px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; background: none; }
 .theme svg, .arrow { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .button {
@@ -73,9 +77,7 @@ nav a[aria-current] { background: var(--ink); color: var(--bg); }
   text-decoration: none;
   transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
-.button:hover { background: var(--accent); border-color: var(--accent); }
 .button.plain { background: var(--bg); color: var(--ink); }
-.button.plain:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Hero and About share one pinned 3D stage */
 .story { position: relative; }
@@ -187,7 +189,7 @@ ol { list-style: none; padding: 0; }
 
 .code { inset: 0; display: grid; align-content: center; margin: 0; padding-inline: 9%; font: 500 1em/2 Consolas, Menlo, monospace; color: var(--quiet); transform: translateY(16px); }
 .code em { font-style: normal; color: var(--accent); }
-.checks { inset: auto 0 9%; display: flex; justify-content: center; gap: 8px; transform: translateY(16px); }
+.checks { inset: auto 0 9%; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; transform: translateY(16px); }
 .checks span, .live { display: flex; align-items: center; gap: 0.4em; padding: 0.45em 0.95em 0.45em 0.7em; border-radius: 99px; background: var(--ink); color: var(--bg); font-weight: 600; }
 .checks svg, .live svg { width: 1.2em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .canvas > .live { right: 5%; top: 6%; background: var(--accent); transform: scale(0.6); }
@@ -210,19 +212,26 @@ ol { list-style: none; padding: 0; }
 .platforms strong, .platforms small { display: block; line-height: 1.4; overflow-wrap: anywhere; }
 .platforms strong { font-weight: 600; }
 .platforms small { font-size: 0.94rem; color: var(--quiet); }
-.arrow { margin-left: auto; flex: none; width: 22px; color: var(--quiet); transition: translate 0.2s, color 0.2s; }
-.platforms a:hover .badge { background: var(--accent); color: #0c0d0f; }
-.platforms a:hover .arrow { translate: 3px -3px; color: var(--accent); }
+.arrow { margin-left: auto; flex: none; width: 22px; color: var(--quiet); transition: transform 0.2s, color 0.2s; }
 .copy { min-width: 78px; min-height: 44px; padding-inline: 16px; border: 1px solid var(--line); border-radius: 999px; background: none; font-size: 15px; }
-.copy:hover { border-color: var(--accent); color: var(--accent); }
 
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; margin-top: clamp(56px, 8vw, 110px); padding-block: 14px max(14px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); font-size: 15px; color: var(--quiet); }
 footer a { display: grid; align-items: center; min-height: 44px; color: var(--ink); }
 #projects, #contact, #stack, #workflow { scroll-margin-top: 48px; }
 
+/* Only with a mouse: on a touch screen these would stay on after a tap. */
+@media (hover: hover) {
+  nav a:not([aria-current]):hover, .theme:hover { background: var(--raised); }
+  .button:hover { background: var(--accent); border-color: var(--accent); }
+  .button.plain:hover { background: var(--bg); border-color: var(--accent); color: var(--accent); }
+  .platforms a:hover .badge { background: var(--accent); color: #0c0d0f; }
+  .platforms a:hover .arrow { transform: translate(3px, -3px); color: var(--accent); }
+  .copy:hover { border-color: var(--accent); color: var(--accent); }
+}
+
 @media (max-width: 1200px) {
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-  .platforms li:has(.copy) .arrow { display: none; }
+  .platforms li:first-child .arrow { display: none; }
 }
 
 @media (max-width: 860px) {
@@ -245,7 +254,6 @@ footer a { display: grid; align-items: center; min-height: 44px; color: var(--in
   .screens img:last-child { width: 27%; }
   footer { flex-direction: column; }
   .platforms small { font-size: 0.88rem; }
-  /* The Copy button needs the room. */
 }
 
 @media (max-width: 480px) {
@@ -268,12 +276,26 @@ footer a { display: grid; align-items: center; min-height: 44px; color: var(--in
   .checks svg { display: none; }
 }
 
+@media (max-width: 340px) {
+  header { font-size: 13px; }
+  nav a { padding-inline: 6px; }
+  .theme { width: 38px; }
+  .badge { width: 42px; height: 42px; }
+}
+
+@media (max-width: 300px) {
+  .platforms small { font-size: 0.7rem; }
+  .platforms a { gap: 8px; }
+  .screens { padding-right: 34px; }
+}
+
 @media (max-aspect-ratio: 95/100) {
-  .stage img { right: 50%; translate: 50%; height: auto; width: 116%; max-width: none; }
+  .stage img { right: 50%; transform: translateX(50%); top: max(100% - 155vw, var(--text-end, 0px) - 5vw); bottom: auto; height: auto; width: 116%; max-width: none; }
   .hero { justify-content: flex-start; padding-top: 88px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
   h1 { font-size: clamp(2rem, 11.2vw, 7rem); line-height: 0.95; }
   h1 > span:not(:last-child) { display: inline-block; }
-  .hero p { margin-top: 12px; max-width: none; font-size: clamp(1.05rem, 2.4vw, 1.5rem); }
+  /* The gap below keeps the buttons off the face when the text is large. */
+  .hero p { margin-top: 12px; margin-bottom: min(74vw, 45vh); max-width: none; font-size: clamp(1.05rem, 2.4vw, 1.5rem); }
   .actions { margin-top: auto; }
   .actions .button { flex: 1; padding-inline: 10px; white-space: nowrap; }
   /* The jacket behind these buttons is dark in both themes. */
@@ -285,6 +307,29 @@ footer a { display: grid; align-items: center; min-height: 44px; color: var(--in
   .stack { padding-top: 0; }
   #stack { scroll-margin-top: 84px; }
   .stack > .edge { display: none; }
+}
+
+/* A phone held sideways */
+@media (max-height: 440px) and (min-aspect-ratio: 95/100) {
+  .hero { padding-block: 68px 16px; }
+  h1 { font-size: clamp(1.6rem, 12vh, 3.2rem); }
+  .hero p { max-width: 15.5em; margin-top: 10px; font-size: 1rem; line-height: 1.35; }
+  .actions { margin-top: 14px; }
+  .actions .button { min-height: 44px; padding-inline: 16px; }
+}
+
+/* Older phones measure the screen as if the address bar were hidden; keep the buttons above it. */
+@supports not (height: 100svh) {
+  @media (max-aspect-ratio: 95/100) {
+    .hero { min-height: calc(100vh - 72px); }
+  }
+}
+@supports not (overflow: clip) {
+  body { overflow-x: hidden; }
+  h2 span, .stage, .screens { overflow: hidden; }
+}
+@supports not (aspect-ratio: 1) {
+  .canvas { height: 230px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -11,9 +11,19 @@ export default function PortraitStage({ story }) {
     let scene
     let stopScroll
     let cancelled = false
+    const intro = story.current.querySelector('.hero p')
+
+    // The plain photo, shown until the 3D is ready, starts below the intro text on phones.
+    const placePhoto = () => {
+      const end = intro.getBoundingClientRect().bottom - story.current.getBoundingClientRect().top
+      canvas.current?.parentElement.style.setProperty('--text-end', `${Math.round(end)}px`)
+    }
+    const text = new ResizeObserver(placePhoto)
+    text.observe(intro)
+    text.observe(intro.previousElementSibling)
 
     import('./scene/createScene.js')
-      .then(({ createScene }) => createScene(canvas.current, story.current.querySelector('.hero p')))
+      .then(({ createScene }) => createScene(canvas.current, intro, setReady))
       .then((created) => {
         if (cancelled) return created.dispose()
         scene = created
@@ -32,6 +42,7 @@ export default function PortraitStage({ story }) {
 
     return () => {
       cancelled = true
+      text.disconnect()
       stopScroll?.()
       scene?.dispose()
     }

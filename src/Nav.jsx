@@ -10,7 +10,7 @@ export default function Nav() {
   useEffect(() => {
     const update = () => {
       const passed = links.filter(([id]) => document.getElementById(id).getBoundingClientRect().top < innerHeight / 2)
-      setCurrent(passed.at(-1)?.[0] ?? null)
+      setCurrent(passed.length ? passed[passed.length - 1][0] : null)
     }
     update()
     addEventListener('scroll', update, { passive: true })

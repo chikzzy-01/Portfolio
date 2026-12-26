@@ -64,8 +64,10 @@ const vertexShader = /* glsl */ `
   // Pushes the head and chest forward so the photo has depth when it turns.
   float relief(vec2 p) {
     vec2 h = vec2(p.x / .42, (p.y - .42) / .52);
-    float below = smoothstep(.05, -.55, p.y);
-    return .3 * exp(-dot(h, h)) + .24 * below * exp(-pow(p.x / .85, 4.));
+    float below = 1. - smoothstep(-.55, .05, p.y);
+    // Multiplied out: pow() of a negative number gives nothing on some phone graphics chips.
+    float x2 = p.x * p.x / .7225;
+    return .3 * exp(-dot(h, h)) + .24 * below * exp(-x2 * x2);
   }
 
   // A wave crossing the portrait: each tile starts at its own moment.
