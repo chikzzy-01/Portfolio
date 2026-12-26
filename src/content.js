@@ -18,8 +18,7 @@ export const about = {
 export const stack = {
   heading: 'Stack',
   groups: [
-    ['Frontend', ['HTML', 'CSS', 'JavaScript', 'React']],
-    ['Also used on Hop', ['TypeScript', 'Tailwind CSS', 'Vite', 'Framer Motion', 'MapLibre GL', 'Lenis']],
+    ['Frontend', ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js']],
     ['Backend', ['Node.js', 'Express.js', 'REST APIs', 'Databases', 'Authentication']],
   ],
 }
