@@ -1,0 +1,6 @@
+node_modules
+dist
+.env
+.claude
+# Original photo, not used by the site
+My image.jpeg
