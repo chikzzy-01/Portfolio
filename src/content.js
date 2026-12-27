@@ -9,7 +9,7 @@ export const about = {
   paragraphs: [
     'I’m a computer science student at Miva Open University, based in Lagos, and I’m learning to become a full-stack web developer. I learn best by building real things.',
     'I love seeing code bring software to life, from the designs you see on the frontend to the backend technologies running behind them.',
-    'I’m learning on two platforms: TS Academy, where I’m taking Software Development, and Udemy, where I’m taking the Full-Stack Web Development Bootcamp. The stack I’m working through is HTML, CSS, JavaScript, React, Node.js, Express.js, REST APIs and databases.',
+    'I’m learning on two platforms: TS Academy, where I’m taking Software Development, and Udemy, where I’m taking the Full-Stack Web Development Bootcamp. The stack I’m working through is HTML, CSS, JavaScript, React, Next.js, Node.js, Express.js, REST APIs and databases.',
     'I’m also a member of the Claude Builders Club at Miva, where my team built Hop, a transit web app that took 1st place among the club’s top 5 builds. It taught me how to split up tasks and work with teammates’ code.',
     'AI is a tool in my workflow. It helps me learn faster, debug and plan my projects, while I make sure I understand the logic behind every line.',
   ],
